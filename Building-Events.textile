@@ -6,94 +6,98 @@ I have 4 Main Events when syncing building data with other clients.
 
 Here are the Code snippets of the Event Handlers I got working.
 
-*Here is the Placement of the Building by Either a Host or AI*
+h4. Placement of the Building by Either a Host or AI
+
 <pre><code>
-        [HarmonyPatch(typeof(Building))]
-        [HarmonyPatch("OnPlacement")]
-        public static class DataPatch2 {
-            //A function to run after target function invocation
-            private static void Postfix(Building __instance, bool byAI) {
-                helper.Log("================================");
-                helper.Log("Building placed"); 
-                helper.Log(__instance.UniqueName); // This is the name of the building
-                helper.Log("X: " + __instance.GetCell().x + " Z: " + __instance.GetCell().z); // This is the cell position of the building
-                helper.Log("by AI = " + byAI + "| LandmassIndx: " + __instance.GetCell().landMassIdx); // This is the landmass index of the cell (Owner of the building)
-                helper.Log(__instance.uniqueNameHash.ToString()); // This is unique for each building type but not unique for each building
-                //landMassIdx is not 0 for host its random with ai. 0 to 3 (Max 3 AI array length 4)
-            }
-        }
+[HarmonyPatch(typeof(Building))]
+[HarmonyPatch("OnPlacement")]
+public static class DataPatch2 {
+    //A function to run after target function invocation
+    private static void Postfix(Building __instance, bool byAI) {
+        helper.Log("================================");
+        helper.Log("Building placed"); 
+        helper.Log(__instance.UniqueName); // This is the name of the building
+        helper.Log("X: " + __instance.GetCell().x + " Z: " + __instance.GetCell().z); // This is the cell position of the building
+        helper.Log("by AI = " + byAI + "| LandmassIndx: " + __instance.GetCell().landMassIdx); // This is the landmass index of the cell (Owner of the building)
+        helper.Log(__instance.uniqueNameHash.ToString()); // This is unique for each building type but not unique for each building
+        //landMassIdx is not 0 for host its random with ai. 0 to 3 (Max 3 AI array length 4)
+    }
+}
 </code></pre>
 
-*Completion of the Building by Either a Host or AI*
+h4. Completion of the Building by Either a Host or AI
+
 <pre><code>
-        [HarmonyPatch(typeof(Building))]
-        [HarmonyPatch("CompleteBuild")]
-        public static class DataPatch3 {
-            //A function to run after target function invocation
-            private static void Postfix(Building __instance) {
-                helper.Log("================================");
-                helper.Log("Building built");
-                helper.Log(__instance.UniqueName);
-                helper.Log("X: " + __instance.GetCell().x + " Z: " + __instance.GetCell().z);
-                helper.Log("LandmassIndx: " + __instance.GetCell().landMassIdx); 
-                helper.Log(__instance.uniqueNameHash.ToString());
-            }
-        }
+[HarmonyPatch(typeof(Building))]
+[HarmonyPatch("CompleteBuild")]
+public static class DataPatch3 {
+    //A function to run after target function invocation
+    private static void Postfix(Building __instance) {
+        helper.Log("================================");
+        helper.Log("Building built");
+        helper.Log(__instance.UniqueName);
+        helper.Log("X: " + __instance.GetCell().x + " Z: " + __instance.GetCell().z);
+        helper.Log("LandmassIndx: " + __instance.GetCell().landMassIdx); 
+        helper.Log(__instance.uniqueNameHash.ToString());
+    }
+}
 </code></pre>
 
-*Destry a Building by Either a Host or AI*
+h4. Destroy a Building by Either a Host or AI
+
 <pre><code>
-        [HarmonyPatch(typeof(Building))]
-        [HarmonyPatch("OnDestroy")]
-        public static class DataPatch4 {
-            //A function to run after target function invocation
-            private static void Postfix(Building __instance) {
-                helper.Log("================================");
-                helper.Log("Building destroyed");
-                helper.Log(__instance.UniqueName);
-                helper.Log("X: " + __instance.GetCell().x + " Z: " + __instance.GetCell().z);
-                helper.Log("LandmassIndx: " + __instance.GetCell().landMassIdx); 
-                helper.Log(__instance.uniqueNameHash.ToString());
-            }
-        }
+[HarmonyPatch(typeof(Building))]
+[HarmonyPatch("OnDestroy")]
+public static class DataPatch4 {
+    //A function to run after target function invocation
+    private static void Postfix(Building __instance) {
+        helper.Log("================================");
+        helper.Log("Building destroyed");
+        helper.Log(__instance.UniqueName);
+        helper.Log("X: " + __instance.GetCell().x + " Z: " + __instance.GetCell().z);
+        helper.Log("LandmassIndx: " + __instance.GetCell().landMassIdx); 
+        helper.Log(__instance.uniqueNameHash.ToString());
+    }
+}
 </code></pre>
 
-*A Building taking damage by Either a Host or AI*
+h4. A Building taking damage by Either a Host or AI
+
 <pre><code>
-        [HarmonyPatch(typeof(Building))]
-        [HarmonyPatch("TakeDamage")]
-        public static class DataPatch5 {
-            //A function to run after target function invocation
-            private static void Postfix(Building __instance, float dmg, Vector3 pos, string attackerName) {
-                helper.Log("================================");
-                helper.Log("Building took damage");
-                helper.Log(__instance.UniqueName);
-                helper.Log("X: " + __instance.GetCell().x + " Z: " + __instance.GetCell().z);
-                helper.Log("LandmassIndx: " + __instance.GetCell().landMassIdx); 
-                helper.Log("Damage: " + dmg);
-                helper.Log("Attacker: " + attackerName);
-                helper.Log("Pos: " + pos);
-                helper.Log(__instance.uniqueNameHash.ToString());
-            }
-        }
+[HarmonyPatch(typeof(Building))]
+[HarmonyPatch("TakeDamage")]
+public static class DataPatch5 {
+    //A function to run after target function invocation
+    private static void Postfix(Building __instance, float dmg, Vector3 pos, string attackerName) {
+        helper.Log("================================");
+        helper.Log("Building took damage");
+        helper.Log(__instance.UniqueName);
+        helper.Log("X: " + __instance.GetCell().x + " Z: " + __instance.GetCell().z);
+        helper.Log("LandmassIndx: " + __instance.GetCell().landMassIdx); 
+        helper.Log("Damage: " + dmg);
+        helper.Log("Attacker: " + attackerName);
+        helper.Log("Pos: " + pos);
+        helper.Log(__instance.uniqueNameHash.ToString());
+    }
+}
 </code></pre>
 
-*A Building being repaired by Either a Host or AI*
+h4. A Building being repaired by Either a Host or AI
 <pre><code>
-        [HarmonyPatch(typeof(Building))]
-        [HarmonyPatch("Repair")]
-        public static class DataPatch6 {
-            //A function to run after target function invocation
-            private static void Postfix(Building __instance, float amount) {
-                helper.Log("================================");
-                helper.Log("Building repaired");
-                helper.Log(__instance.UniqueName);
-                helper.Log("X: " + __instance.GetCell().x + " Z: " + __instance.GetCell().z);
-                helper.Log("LandmassIndx: " + __instance.GetCell().landMassIdx); 
-                helper.Log("Repair Amount: " + amount);
-                helper.Log(__instance.uniqueNameHash.ToString());
-            }
-        }
+[HarmonyPatch(typeof(Building))]
+[HarmonyPatch("Repair")]
+public static class DataPatch6 {
+    //A function to run after target function invocation
+    private static void Postfix(Building __instance, float amount) {
+        helper.Log("================================");
+        helper.Log("Building repaired");
+        helper.Log(__instance.UniqueName);
+        helper.Log("X: " + __instance.GetCell().x + " Z: " + __instance.GetCell().z);
+        helper.Log("LandmassIndx: " + __instance.GetCell().landMassIdx); 
+        helper.Log("Repair Amount: " + amount);
+        helper.Log(__instance.uniqueNameHash.ToString());
+    }
+}
 </code></pre>
 
 In all these events, the combination of the Buildings Cell Data (X and Y cords) and Unique ID (Int of building Type) is enough to link it to a given data point in a client's array, so when an update to a building in the list is needed, the one event can happen to update all players. I am worried about how performance will be affected, but learning more about the code of this game makes me understand why it's so laggy, has terrible overhead by the developers, and runs for loops just for one data point constantly on multiple ticks.
