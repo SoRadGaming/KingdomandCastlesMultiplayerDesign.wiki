@@ -83,6 +83,7 @@ public static class DataPatch5 {
 </code></pre>
 
 h4. A Building being repaired by Either a Host or AI
+
 <pre><code>
 [HarmonyPatch(typeof(Building))]
 [HarmonyPatch("Repair")]
