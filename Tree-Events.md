@@ -37,4 +37,4 @@ This runs as soon as any tree is removed from a cell; remember, a cell can have 
 ```
 
 Note:
-This will not play animations to whoever receives this data; it will bypass all that code, including the BaseCutterJob.DoHarvest Means no resources will be synced. But I plan on finding a way to do this universally.
+This will not play animations to whoever receives this data; it will bypass all that code, including the **BaseCutterJob.DoHarvest** Means no resources will be synced. But I plan on finding a way to do this universally.
