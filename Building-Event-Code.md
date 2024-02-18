@@ -246,3 +246,10 @@ This is no longer needed, as the Update of Construction will call this automatic
             }
         }
 ```
+
+## What is left?
+* Workers for Building - **Out of Scope**
+* Resources Stored in Building - **Out of Scope**
+Building Open/Close Status - _Low Priority_
+Buildings Unique Custom Name - _Low Priority_
+Particle Effects Sync - _Low Priority_
